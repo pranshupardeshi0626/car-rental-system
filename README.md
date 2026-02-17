@@ -34,4 +34,4 @@ The project uses Object-Oriented Programming, file handling, and exception handl
 
 4. Exception Handling
 
-5. Modular Programming
+5. Modular Programming.
