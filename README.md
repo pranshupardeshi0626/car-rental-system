@@ -1,30 +1,50 @@
-🚗 Car Rental System – Core Python  
-📌 Project Overview
+# Car Rental System Project  
 
-Car Rental System is a console-based application built using Core Python.
-It allows users to rent and return cars, while admins can manage vehicle records.
-The project uses Object-Oriented Programming, file handling, and exception handling to store and manage data without any database.
+## 1. Project Overview:
 
-✨ Features  
+This project is a Car Rental Management System built using Python.
+It allows users to register, log in, and rent cars through a web interface while storing customer and rental data in a SQL database.
 
-1. User registration & login
+The project demonstrates backend development, database integration, and basic web application logic using Python.
 
-2. View available cars
+## 2. Features:  
 
-3. Rent a car with validation
+1. User Registration
 
-4. Return rented cars
+2. Email and Password Login
 
-5. Admin panel to add/remove cars
+3. Password strength validation
 
-6. Data stored using file handling
+4. View available cars
 
-7. Input validation & error handling
+5. Rent a car
 
-8. Menu-driven interactive interface
+6. Return rented car
+
+7. View personal rental history
+   
+
+## 3. Car Management:
+   
+1. Multiple car brands available
+
+2. Car availability tracking
+
+3. Rental price per day
+
+4. Real car images displayed
+   
+
+## 4. Database Features:
+
+1. Customer data stored in SQL database
+
+2. Rental records stored in database
+
+3. Car availability updated automatically
 
 
-🛠 Technologies Used
+## 5. Technologies Used:
 
 1. Python (Core Concepts)
 
@@ -35,3 +55,11 @@ The project uses Object-Oriented Programming, file handling, and exception handl
 4. Exception Handling
 
 5. Modular Programming.
+
+6. SQL Database (SQLite)
+
+7. HTML
+
+8. CSS
+   
+10. Flask
