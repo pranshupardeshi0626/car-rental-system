@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Register</h1>
+  <form method="post" class="card form-card">
+    <label>Name</label>
+    <input type="text" name="name" placeholder="Your full name" required />
+
+    <label>Email</label>
+    <input type="email" name="email" placeholder="you@example.com" required />
+
+    <label>Phone Number</label>
+    <input type="text" name="phone" placeholder="9876543210" required />
+
+    <label>City</label>
+    <input type="text" name="city" placeholder="Your city" required />
+
+    <label>Address</label>
+    <textarea name="address" placeholder="Your address" required></textarea>
+
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Create a strong password" required />
+    <p class="muted small">Use 8+ characters with uppercase, lowercase, number, and special character.</p>
+
+    <button class="btn" type="submit">Create Account</button>
+  </form>
+{% endblock %}

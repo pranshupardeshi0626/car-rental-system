@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Available Cars</h1>
+  {% if not cars %}
+    <p>No cars found. Click <a href="{{ url_for('seed') }}">/admin/seed</a> once to add cars. If you updated the app and your DB is old, click <a href="{{ url_for('reset_db') }}">/admin/reset</a>.</p>
+  {% else %}
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Photo</th>
+          <th>Name</th>
+          <th>Price / day</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for car in cars %}
+        <tr>
+          <td>{{ car.id }}</td>
+          <td class="photo">
+            {% if car.image_filename %}
+              <img src="{{ url_for('static', filename='images/' ~ car.image_filename) }}" alt="{{ car.name }}" />
+            {% else %}
+              <span class="muted">—</span>
+            {% endif %}
+          </td>
+          <td>{{ car.name }}</td>
+          <td>₹{{ car.price_per_day }}</td>
+          <td>
+            {% if car.is_available %}
+              <span class="badge ok">Available</span>
+            {% else %}
+              <span class="badge no">Rented</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if car.is_available %}
+              <a class="btn" href="{{ url_for('rent', car_id=car.id) }}">Rent</a>
+            {% else %}
+              <span class="muted">—</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

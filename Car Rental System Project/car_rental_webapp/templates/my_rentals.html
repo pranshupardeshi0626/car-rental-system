@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>My Rentals</h1>
+  {% if not rentals %}
+    <p>No rentals yet. Go to <a href="{{ url_for('index') }}">cars</a>.</p>
+  {% else %}
+    <table>
+      <thead>
+        <tr>
+          <th>Rental ID</th>
+          <th>Car</th>
+          <th>Days</th>
+          <th>Bill</th>
+          <th>Rented</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rentals %}
+        <tr>
+          <td>{{ r.id }}</td>
+          <td>{{ r.car.name }}</td>
+          <td>{{ r.days }}</td>
+          <td>₹{{ r.total_bill }}</td>
+          <td>{{ r.rented_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td>
+            {% if r.is_returned %}
+              <span class="badge ok">Returned</span>
+            {% else %}
+              <span class="badge no">Active</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if not r.is_returned %}
+              <form method="post" action="{{ url_for('return_car', rental_id=r.id) }}">
+                <button class="btn" type="submit">Return</button>
+              </form>
+            {% else %}
+              <span class="muted">—</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

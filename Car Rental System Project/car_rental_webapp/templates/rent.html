@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Rent Car</h1>
+  <div class="card">
+    {% if car.image_filename %}
+      <img class="hero" src="{{ url_for('static', filename='images/' ~ car.image_filename) }}" alt="{{ car.name }}" />
+    {% endif %}
+    <p><b>{{ car.name }}</b></p>
+    <p class="muted">₹{{ car.price_per_day }} / day</p>
+
+    <form method="post" class="row">
+      <input name="days" type="number" min="1" placeholder="Days" required />
+      <button class="btn" type="submit">Confirm</button>
+      <a class="btn secondary" href="{{ url_for('index') }}">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

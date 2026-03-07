@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Login</h1>
+  <form method="post" class="card form-card">
+    <label>Email</label>
+    <input type="email" name="email" placeholder="you@example.com" required />
+
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Enter password" required />
+
+    <button class="btn" type="submit">Login</button>
+  </form>
+{% endblock %}
