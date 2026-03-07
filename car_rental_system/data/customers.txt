@@ -1,4 +1,0 @@
-admin,Admin,admin
-u101,Rahul,user
-u102,Anita,user
-234234,pranshu thakur,user

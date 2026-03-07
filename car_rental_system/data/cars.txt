@@ -1,5 +1,0 @@
-1,Swift,1200,Available
-2,Baleno,1500,Available
-3,Creta,2000,Rented
-4,Thar,2500,Rented
-5,Fortuner,3500,Available
